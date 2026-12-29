@@ -1,0 +1,20 @@
+# Sanal ortam klasörleri
+.venv/
+venv/
+env/
+
+# Python derleme ve önbellek dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Büyük ikili model önbelleği
+data/*.joblib
+
+# Test ve Jupyter önbellekleri
+.pytest_cache/
+.ipynb_checkpoints/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
