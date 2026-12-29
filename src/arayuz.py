@@ -144,10 +144,10 @@ class AracAnalizUygulamasi(ctk.CTk):
 
     def _rozet(self, ebeveyn: ctk.CTkFrame, baslik: str, renk: str = VURGU) -> ctk.CTkLabel:
         kart = ctk.CTkFrame(ebeveyn, fg_color=YUZEY, border_color=KENAR, border_width=1, corner_radius=10)
-        kart.pack(side="left", padx=5)
-        ctk.CTkLabel(kart, text=baslik, font=ctk.CTkFont(size=11), text_color=SOLUK).pack(padx=12, pady=(5, 0))
-        etiket = ctk.CTkLabel(kart, text="", font=ctk.CTkFont(size=14, weight="bold"), text_color=renk)
-        etiket.pack(padx=12, pady=(0, 5))
+        kart.pack(side="left", padx=4)
+        ctk.CTkLabel(kart, text=baslik, font=ctk.CTkFont(size=11), text_color=SOLUK).pack(padx=14, pady=(5, 0))
+        etiket = ctk.CTkLabel(kart, text="", font=ctk.CTkFont(size=13, weight="bold"), text_color=renk)
+        etiket.pack(padx=14, pady=(0, 5))
         return etiket
 
     def _rozetleri_guncelle(self) -> None:
@@ -505,18 +505,18 @@ class AracAnalizUygulamasi(ctk.CTk):
         ).pack(anchor="w")
         ctk.CTkLabel(
             sol_bilgi,
-            text="Araba.com (Carvak) ve Otomerkezi.net üzerinden anlık Türkiye ilanlarını ve USD/EUR kurunu çeker; SQLite UPSERT ile fiyat değişimlerini izler ve modeli yeniden eğitir.",
+            text="Araba.com ve Otomerkezi.net üzerinden güncel ilanları ve kurları çeker; SQLite UPSERT ile modeli yeniler.",
             font=ctk.CTkFont(size=12),
             text_color=SOLUK,
         ).pack(anchor="w", pady=(2, 0))
 
         self.btn_canli_cek = ctk.CTkButton(
             baslik_satir,
-            text="Şimdi Canlı Sitelerden Veri Çek ve Yapay Zekayı Güncelle",
+            text="Canlı Veri Çek & Modeli Güncelle",
             fg_color=BASARI,
             hover_color=BASARI_HOVER,
             height=42,
-            width=370,
+            width=265,
             font=ctk.CTkFont(size=13, weight="bold"),
             command=lambda: self._canli_senkronizasyon_baslat(otomatik=False),
         )
@@ -674,7 +674,7 @@ class AracAnalizUygulamasi(ctk.CTk):
 
     def _canli_senkronizasyon_bitti(self, rapor: dict) -> None:
         self.senkronizasyon_aktif = False
-        self.btn_canli_cek.configure(state="normal", text="Şimdi Canlı Sitelerden Veri Çek ve Yapay Zekayı Güncelle")
+        self.btn_canli_cek.configure(state="normal", text="Canlı Veri Çek & Modeli Güncelle")
         self.ilerleme_cubugu.set(1.0)
 
         self.temiz_df = rapor["temiz_df"]
@@ -696,7 +696,7 @@ class AracAnalizUygulamasi(ctk.CTk):
 
     def _canli_senkronizasyon_hatasi(self, hata_mesaji: str) -> None:
         self.senkronizasyon_aktif = False
-        self.btn_canli_cek.configure(state="normal", text="Şimdi Canlı Sitelerden Veri Çek ve Yapay Zekayı Güncelle")
+        self.btn_canli_cek.configure(state="normal", text="Canlı Veri Çek & Modeli Güncelle")
         self.lbl_canli_durum.configure(text=f"Çevrimdışı mod (Yerel SQLite aktif): {hata_mesaji}")
 
     # ------------------------------------------------------------------
